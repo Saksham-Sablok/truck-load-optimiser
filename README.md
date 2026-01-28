@@ -1,4 +1,4 @@
-# SmartLoad Optimization API
+# Optimal Truck Load Planner
 
 A high-performance REST API service built in Go that optimizes truck load planning for logistics platforms. Given a truck with weight/volume capacity and a list of available orders, the service returns the optimal combination of orders that maximizes carrier payout while respecting all constraints.
 
@@ -20,7 +20,7 @@ A high-performance REST API service built in Go that optimizes truck load planni
 
 ## About the Project
 
-SmartLoad Optimization API solves the classic **bin packing/knapsack optimization problem** for logistics companies. When a carrier has a truck with limited weight and volume capacity, and multiple orders to choose from, this service determines the optimal combination of orders that:
+Optimal Truck Load Planner solves the classic **bin packing/knapsack optimization problem** for logistics companies. When a carrier has a truck with limited weight and volume capacity, and multiple orders to choose from, this service determines the optimal combination of orders that:
 
 1. Maximizes total payout (revenue)
 2. Fits within the truck's weight and volume limits
@@ -387,32 +387,6 @@ services:
   load-optimizer:
     environment:
       - PORT=8080
-```
-
-## Troubleshooting
-
-### Common Issues
-
-**Port already in use:**
-```bash
-# Find process using port 8080
-lsof -i :8080
-
-# Kill the process or use a different port
-docker run -p 3000:8080 load-optimizer
-```
-
-**Docker build fails:**
-```bash
-# Clean Docker cache and rebuild
-docker compose build --no-cache
-```
-
-**Go module issues:**
-```bash
-# Clean and re-download modules
-go clean -modcache
-go mod download
 ```
 
 ## License
